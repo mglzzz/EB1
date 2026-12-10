@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud al Día | Gestión de Citas, Horarios e Historial Médico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#horarios" class="brand" data-view-link="horarios" aria-label="Salud al Día, ir a Horarios">
+        <span class="brand-main">Salud</span><svg class="brand-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3V21M3 12H21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M6.5 12H9.2L10.8 8.5L13.2 15.5L14.8 12H17.5" stroke="var(--bg-surface)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg><span class="brand-sub">al Día</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li>
+            <a href="#horarios" class="nav-link is-active" data-view-link="horarios" aria-current="page">Horarios</a>
+          </li>
+          <li>
+            <a href="#reservas" class="nav-link" data-view-link="reservas">Reservas</a>
+          </li>
+          <li>
+            <a href="#historial" class="nav-link" data-view-link="historial">Historial médico</a>
+          </li>
+          <li>
+            <a href="#avisos" class="nav-link" data-view-link="avisos">
+              Avisos (<span id="nav-unread-count">2</span>)
+            </a>
+          </li>
+          <li>
+            <a href="#carnet" class="nav-link" data-view-link="carnet">Carnet VT</a>
+          </li>
+        </ul>
+
+        <div class="mobile-profile-block">
+          <p class="mobile-profile-title">Valeria Torres</p>
+          <p class="mobile-profile-meta">DNI 72849103 · Plan Integral Activo</p>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">
+          <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2V5M12 19V22M4.93 4.93L7.05 7.05M16.95 16.95L19.07 19.07M2 12H5M19 12H22M4.93 19.07L7.05 16.95M16.95 7.05L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="profile-circle-btn" id="profile-btn" aria-label="Perfil de usuario" aria-expanded="false" aria-controls="profile-popover">
+          <span aria-hidden="true">VT</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <aside class="profile-popover" id="profile-popover" hidden aria-label="Datos del perfil">
+      <p class="popover-name">Valeria Torres</p>
+      <p class="popover-detail">DNI: 72849103 · Grupo O+</p>
+      <p class="popover-detail">Sede Central · Cobertura Vigente</p>
+      <button type="button" class="btn-deep popover-cta" data-view-link="carnet">Ver Carnet VT</button>
+    </aside>
+  </header>
+
+  <main class="main-content">
+    <!-- VISTA 1: HORARIOS (VISTA INICIAL POR DEFECTO) -->
+    <section class="app-view is-active" id="view-horarios" aria-labelledby="heading-horarios">
+      <div class="container">
+        <div class="view-toolbar">
+          <div>
+            <h1 class="view-title" id="heading-horarios">Horarios de atención médica</h1>
+            <p class="view-subtitle">Selecciona un bloque disponible de lunes a sábado para agendar tu consulta al instante.</p>
+          </div>
+
+          <div class="month-selector-group">
+            <label for="month-select" class="field-label">Mes de consulta</label>
+            <div class="month-control-row">
+              <select id="month-select" name="month" class="month-select">
+                <option value="Enero">Enero</option>
+                <option value="Febrero">Febrero</option>
+                <option value="Marzo">Marzo</option>
+                <option value="Abril">Abril</option>
+                <option value="Mayo">Mayo</option>
+                <option value="Junio">Junio</option>
+                <option value="Julio">Julio</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option>
+                <option value="Octubre">Octubre</option>
+                <option value="Noviembre">Noviembre</option>
+                <option value="Diciembre" selected>Diciembre</option>
+              </select>
+              <p class="selected-month-display" id="selected-month-display" aria-live="polite">Diciembre 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="horizontal-blocks-stack" id="weeks-container" aria-label="Calendario semanal de horarios médicos"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: AVISOS -->
+    <section class="app-view" id="view-avisos" hidden aria-labelledby="heading-avisos">
+      <div class="container">
+        <div class="view-toolbar">
+          <div>
+            <h1 class="view-title" id="heading-avisos">Avisos y recordatorios médicos</h1>
+            <p class="view-subtitle">Revisa tus notificaciones recientes, resultados disponibles y recordatorios de citas.</p>
+          </div>
+
+          <button type="button" class="btn-deep" id="mark-all-read-btn">Marcar nuevos como leídos</button>
+        </div>
+
+        <div class="horizontal-blocks-stack" id="notices-container">
+          <!-- Bloque NUEVOS -->
+          <article class="row-block">
+            <div class="row-label-box is-priority">
+              <span class="row-label-text">NUEVOS:</span>
+            </div>
+            <div class="row-rect-panel">
+              <ul class="notice-items-list" id="new-notices-list">
+                <li class="notice-entry is-unread" data-notice-id="n1">
+                  <div class="notice-entry-body">
+                    <p class="notice-entry-title">Resultados de laboratorio clínico listos</p>
+                    <p class="notice-entry-desc">Tu perfil lipídico y hemograma completo ya se encuentran disponibles para revisión médica.</p>
+                  </div>
+                  <button type="button" class="notice-read-btn" data-mark-read="n1">Marcar leído</button>
+                </li>
+                <li class="notice-entry is-unread" data-notice-id="n2">
+                  <div class="notice-entry-body">
+                    <p class="notice-entry-title">Recordatorio de control en Cardiología</p>
+                    <p class="notice-entry-desc">Recuerda asistir 15 minutos antes con tu Carnet VT digital el jueves 17 de diciembre a las 09:30 AM.</p>
+                  </div>
+                  <button type="button" class="notice-read-btn" data-mark-read="n2">Marcar leído</button>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Bloque AYER -->
+          <article class="row-block">
+            <div class="row-label-box">
+              <span class="row-label-text">AYER:</span>
+            </div>
+            <div class="row-rect-panel">
+              <ul class="notice-items-list">
+                <li class="notice-entry">
+                  <div class="notice-entry-body">
+                    <p class="notice-entry-title">Confirmación de reserva en Medicina General</p>
+                    <p class="notice-entry-desc">Tu consulta con la Dra. Claudia Paredes quedó registrada sin observaciones.</p>
+                  </div>
+                  <span class="notice-state-text">Leído</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Bloque 08 DIC -->
+          <article class="row-block">
+            <div class="row-label-box">
+              <span class="row-label-text">08 DIC:</span>
+            </div>
+            <div class="row-rect-panel">
+              <ul class="notice-items-list">
+                <li class="notice-entry">
+                  <div class="notice-entry-body">
+                    <p class="notice-entry-title">Renovación anual de Carnet VT completada</p>
+                    <p class="notice-entry-desc">Tu credencial digital mantiene cobertura activa para consultas ambulatorias y laboratorio.</p>
+                  </div>
+                  <span class="notice-state-text">Leído</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Bloque 05 DIC -->
+          <article class="row-block">
+            <div class="row-label-box">
+              <span class="row-label-text">05 DIC:</span>
+            </div>
+            <div class="row-rect-panel">
+              <ul class="notice-items-list">
+                <li class="notice-entry">
+                  <div class="notice-entry-body">
+                    <p class="notice-entry-title">Campaña preventiva de vacunación estacional</p>
+                    <p class="notice-entry-desc">Atención sin cita previa de lunes a sábado de 08:00 AM a 01:00 PM en el módulo 2.</p>
+                  </div>
+                  <span class="notice-state-text">Leído</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: RESERVAS -->
+    <section class="app-view" id="view-reservas" hidden aria-labelledby="heading-reservas">
+      <div class="container">
+        <div class="view-toolbar">
+          <div>
+            <h1 class="view-title" id="heading-reservas">Reserva de citas médicas</h1>
+            <p class="view-subtitle">Completa los datos de tu consulta o confirma el horario elegido desde el calendario.</p>
+          </div>
+        </div>
+
+        <div class="reservas-layout">
+          <div class="panel-box">
+            <h2 class="panel-heading">Nueva cita</h2>
+
+            <form id="booking-form" novalidate>
+              <div class="form-field">
+                <label for="booking-specialty" class="field-label">Especialidad</label>
+                <select id="booking-specialty" name="specialty" class="field-control" aria-describedby="specialty-error" required>
+                  <option value="">Selecciona una especialidad</option>
+                  <option value="Medicina General">Medicina General</option>
+                  <option value="Cardiología">Cardiología</option>
+                  <option value="Dermatología">Dermatología</option>
+                  <option value="Pediatría">Pediatría</option>
+                  <option value="Oftalmología">Oftalmología</option>
+                  <option value="Odontología">Odontología</option>
+                </select>
+                <p class="field-error" id="specialty-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-datetime" class="field-label">Fecha y horario</label>
+                <input
+                  type="text"
+                  id="booking-datetime"
+                  name="datetime"
+                  class="field-control"
+                  placeholder="Ej. Lunes 14 Diciembre - 09:00 AM"
+                  aria-describedby="datetime-error"
+                  required
+                >
+                <p class="field-error" id="datetime-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-reason" class="field-label">Motivo de consulta</label>
+                <textarea
+                  id="booking-reason"
+                  name="reason"
+                  rows="3"
+                  class="field-control"
+                  placeholder="Describe brevemente tus síntomas o el tipo de chequeo que necesitas"
+                  aria-describedby="reason-error"
+                  required
+                ></textarea>
+                <p class="field-error" id="reason-error" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn-deep btn-full">Confirmar reserva</button>
+            </form>
+
+            <div class="booking-feedback" id="booking-feedback" hidden role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-heading">Citas agendadas</h2>
+            <ul class="booked-list" id="booked-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: HISTORIAL MÉDICO -->
+    <section class="app-view" id="view-historial" hidden aria-labelledby="heading-historial">
+      <div class="container">
+        <div class="view-toolbar">
+          <div>
+            <h1 class="view-title" id="heading-historial">Historial médico</h1>
+            <p class="view-subtitle">Registro cronológico de tus atenciones clínicas y diagnósticos emitidos.</p>
+          </div>
+
+          <div class="history-filter-group">
+            <label for="history-specialty-filter" class="field-label">Filtrar por especialidad</label>
+            <select id="history-specialty-filter" name="historyFilter" class="month-select">
+              <option value="todas">Todas las especialidades</option>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Dermatología">Dermatología</option>
+              <option value="Oftalmología">Oftalmología</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="history-list" id="history-list">
+          <article class="history-item" data-specialty="Medicina General">
+            <div class="history-date-col">
+              <p class="history-date">24 Nov 2026</p>
+              <p class="history-specialty">Medicina General</p>
+            </div>
+            <div class="history-detail-col">
+              <p class="history-doctor">Dra. Claudia Paredes</p>
+              <p class="history-diagnosis">Diagnóstico: Chequeo preventivo anual sin alteraciones. Se solicita perfil lipídico de control y mantener hidratación diaria.</p>
+            </div>
+          </article>
+
+          <article class="history-item" data-specialty="Dermatología">
+            <div class="history-date-col">
+              <p class="history-date">12 Oct 2026</p>
+              <p class="history-specialty">Dermatología</p>
+            </div>
+            <div class="history-detail-col">
+              <p class="history-doctor">Dr. Renato Salazar</p>
+              <p class="history-diagnosis">Diagnóstico: Dermatitis de contacto leve en antebrazo. Tratamiento tópico indicado por 10 días con evolución favorable.</p>
+            </div>
+          </article>
+
+          <article class="history-item" data-specialty="Oftalmología">
+            <div class="history-date-col">
+              <p class="history-date">19 Ago 2026</p>
+              <p class="history-specialty">Oftalmología</p>
+            </div>
+            <div class="history-detail-col">
+              <p class="history-doctor">Dra. Mariana Rojas</p>
+              <p class="history-diagnosis">Diagnóstico: Fatiga visual asociada a uso prolongado de pantallas. Se actualiza medida óptica con filtro antirreflejo.</p>
+            </div>
+          </article>
+
+          <article class="history-item" data-specialty="Cardiología">
+            <div class="history-date-col">
+              <p class="history-date">03 Jun 2026</p>
+              <p class="history-specialty">Cardiología</p>
+            </div>
+            <div class="history-detail-col">
+              <p class="history-doctor">Dr. Héctor Villalobos</p>
+              <p class="history-diagnosis">Diagnóstico: Electrocardiograma y presión arterial dentro de rangos óptimos (115/75 mmHg). Control semestral sugerido.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: CARNET VT -->
+    <section class="app-view" id="view-carnet" hidden aria-labelledby="heading-carnet">
+      <div class="container">
+        <div class="view-toolbar">
+          <div>
+            <h1 class="view-title" id="heading-carnet">Carnet VT Digital</h1>
+            <p class="view-subtitle">Presenta este código en recepción o módulos de atención para validar tu cobertura al instante.</p>
+          </div>
+        </div>
+
+        <article class="vt-card" aria-label="Credencial digital de salud de Valeria Torres">
+          <div class="vt-card-header">
+            <p class="vt-card-brand">Salud al Día · Credencial VT</p>
+            <p class="vt-card-status" id="vt-status-text">Estado: Activo</p>
+          </div>
+
+          <div class="vt-card-body">
+            <div class="vt-holder-data">
+              <div class="vt-data-block">
+                <span class="vt-data-label">Titular</span>
+                <p class="vt-data-value">Valeria Sofía Torres Mendoza</p>
+              </div>
+
+              <div class="vt-data-grid">
+                <div class="vt-data-block">
+                  <span class="vt-data-label">Documento DNI</span>
+                  <p class="vt-data-value tabular">72849103</p>
+                </div>
+                <div class="vt-data-block">
+                  <span class="vt-data-label">Código Afiliado</span>
+                  <p class="vt-data-value tabular">VT-2026-8841</p>
+                </div>
+                <div class="vt-data-block">
+                  <span class="vt-data-label">Grupo Sanguíneo</span>
+                  <p class="vt-data-value">O Positivo (O+)</p>
+                </div>
+                <div class="vt-data-block">
+                  <span class="vt-data-label">Vigencia</span>
+                  <p class="vt-data-value tabular">31 Dic 2027</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="vt-qr-panel">
+              <svg class="vt-qr-svg" width="148" height="148" viewBox="0 0 120 120" role="img" aria-label="Código QR de verificación del Carnet VT">
+                <rect width="120" height="120" rx="8" fill="#ffffff"/>
+                <rect x="12" y="12" width="28" height="28" rx="3" fill="none" stroke="#0b2c4d" stroke-width="6"/>
+                <rect x="20" y="20" width="12" height="12" fill="#0b2c4d"/>
+                <rect x="80" y="12" width="28" height="28" rx="3" fill="none" stroke="#0b2c4d" stroke-width="6"/>
+                <rect x="88" y="20" width="12" height="12" fill="#0b2c4d"/>
+                <rect x="12" y="80" width="28" height="28" rx="3" fill="none" stroke="#0b2c4d" stroke-width="6"/>
+                <rect x="20" y="88" width="12" height="12" fill="#0b2c4d"/>
+                <rect x="50" y="14" width="8" height="8" fill="#0b2c4d"/>
+                <rect x="64" y="14" width="8" height="16" fill="#0b2c4d"/>
+                <rect x="50" y="30" width="16" height="8" fill="#0b2c4d"/>
+                <rect x="14" y="50" width="16" height="8" fill="#0b2c4d"/>
+                <rect x="38" y="50" width="8" height="16" fill="#0b2c4d"/>
+                <rect x="54" y="48" width="14" height="14" fill="#2874b8"/>
+                <rect x="76" y="50" width="8" height="8" fill="#0b2c4d"/>
+                <rect x="92" y="48" width="16" height="10" fill="#0b2c4d"/>
+                <rect x="16" y="64" width="12" height="8" fill="#0b2c4d"/>
+                <rect x="52" y="70" width="10" height="18" fill="#0b2c4d"/>
+                <rect x="70" y="66" width="16" height="8" fill="#0b2c4d"/>
+                <rect x="94" y="66" width="12" height="16" fill="#0b2c4d"/>
+                <rect x="50" y="96" width="18" height="10" fill="#0b2c4d"/>
+                <rect x="76" y="84" width="10" height="22" fill="#0b2c4d"/>
+                <rect x="94" y="92" width="14" height="14" fill="#0b2c4d"/>
+              </svg>
+              <p class="vt-qr-caption tabular">ID: VT-2026-8841</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3 BOTONES FLOTANTES FIJOS EN LAS ESQUINAS INFERIORES -->
+  <div class="floating-dock-left" aria-label="Herramientas de soporte">
+    <button type="button" class="fab-circle" id="fab-advisor" aria-label="Contactar con un asesor de salud" title="Asesor de atención">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 13V12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <rect x="2.5" y="12" width="4" height="6" rx="2" stroke="currentColor" stroke-width="2"/>
+        <rect x="17.5" y="12" width="4" height="6" rx="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 18C20 19.66 18.66 21 17 21H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button type="button" class="fab-circle" id="fab-chat" aria-label="Abrir chat de atención al paciente" title="Chat en línea">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21 11.5C21 16.19 16.97 20 12 20C10.45 20 8.99 19.63 7.72 18.97L3 20L4.25 15.86C3.46 14.59 3 13.1 3 11.5C3 6.81 7.03 3 12 3C16.97 3 21 6.81 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="floating-dock-right">
+    <button type="button" class="fab-circle fab-ai" id="fab-ai" aria-label="Abrir asistente IA de orientación médica" title="Asistente IA">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3L13.9 8.6L19.5 10.5L13.9 12.4L12 18L10.1 12.4L4.5 10.5L10.1 8.6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M18.5 3.5V6.5M17 5H20M5.5 17.5V20.5M4 19H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- MODAL 1: ASESOR DE ATENCIÓN -->
+  <div class="modal-backdrop" id="modal-advisor" hidden role="dialog" aria-modal="true" aria-labelledby="advisor-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="advisor-modal-title">Asesor de atención al paciente</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-advisor" aria-label="Cerrar ventana de asesor">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-copy">Un ejecutivo de Salud al Día está disponible para ayudarte con reprogramaciones, cobertura de Carnet VT o autorizaciones.</p>
+        <div class="advisor-info-box">
+          <p><strong>Asesor asignado:</strong> Lic. Diego Cáceres</p>
+          <p><strong>Central directa:</strong> (01) 640-8920 · Anexo 104</p>
+          <p><strong>Horario de soporte:</strong> Lunes a Sábado, 07:30 AM a 08:00 PM</p>
+        </div>
+        <button type="button" class="btn-deep btn-full" id="request-callback-btn">Solicitar llamada en 5 minutos</button>
+        <p class="modal-status" id="advisor-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CHAT AL PACIENTE -->
+  <div class="modal-backdrop" id="modal-chat" hidden role="dialog" aria-modal="true" aria-labelledby="chat-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="chat-modal-title">Chat de atención en línea</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-chat" aria-label="Cerrar chat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="chat-feed" id="chat-feed" aria-live="polite">
+          <div class="chat-msg is-agent">
+            <p>Hola Valeria, soy Sofía de recepción digital. ¿En qué podemos apoyarte hoy?</p>
+          </div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label for="chat-input" class="field-label">Escribe tu mensaje</label>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" name="chatMessage" class="field-control" placeholder="Ej. Necesito confirmar mi cita de mañana" required>
+            <button type="submit" class="btn-deep">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MINI ASISTENTE IA -->
+  <div class="modal-backdrop" id="modal-ai" hidden role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="ai-modal-title">Orientador IA de especialidades</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-ai" aria-label="Cerrar orientador IA">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-copy">Describe tus síntomas o el motivo de tu consulta y te sugerimos la especialidad médica más adecuada.</p>
+        <form id="ai-form" class="ai-form">
+          <label for="ai-symptoms-input" class="field-label">Síntomas o consulta</label>
+          <textarea
+            id="ai-symptoms-input"
+            name="symptoms"
+            rows="3"
+            class="field-control"
+            placeholder="Ej. Tengo dolor en el pecho al subir escaleras o palpitaciones rápidas"
+            required
+          ></textarea>
+          <button type="submit" class="btn-deep btn-full">Analizar y recomendar especialidad</button>
+        </form>
+
+        <div class="ai-result-box" id="ai-result-box" hidden aria-live="polite">
+          <p class="ai-result-title" id="ai-result-specialty"></p>
+          <p class="ai-result-desc" id="ai-result-explanation"></p>
+          <button type="button" class="btn-deep btn-full" id="ai-book-recommended-btn">Agendar en esta especialidad</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
